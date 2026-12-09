@@ -22,9 +22,9 @@ The Drex answer is in the result metadata on pass and on fail.
 
 ## Models
 
-The default model is `drex-v2.0`. Text-only checks can use any Drex model id, which is sent unchanged. `drex-latest` is sent as `drex-latest`. It is not `drex-max`.
+The default model is `drex-v2.0`, a retired id that Drex answers with `drex-max-v1.2`. Text-only checks can use any Drex model id, which is sent unchanged; pass `model="drex-latest"` for the newest Drex model. `drex-latest` is sent as `drex-latest`. It is not `drex-max`.
 
-To check images with the text, pass `model="drex-max"` and put the images in `metadata["images"]`. Each image is a URL or a data URL (PNG, JPEG, or WebP). `drex-max` accepts at most 8 images. If images are present and the model is not `drex-max`, or there are more than 8 images, the validator raises `DrexPolicyError` before it calls Drex. It does not drop the images.
+To check images with the text, pass `model="drex-max"` and put the images in `metadata["images"]`. Each image is a URL or a data URL (PNG, JPEG, or WebP). `drex-max` is a retired id that Drex answers with `drex-max-v1.2`, but the validator still requires it for images. `drex-max` accepts at most 8 images. If images are present and the model is not `drex-max`, or there are more than 8 images, the validator raises `DrexPolicyError` before it calls Drex. It does not drop the images.
 
 ## Requirements
 
